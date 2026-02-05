@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GoSolar Design System - Dutch Solar Panel Company
+   Modern, trustworthy, sustainable design with warm greens and golden accents
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core brand colors - Deep forest green meets solar gold */
+    --background: 120 20% 99%;
+    --foreground: 160 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 12%;
+
+    /* Primary - Deep Forest Green */
+    --primary: 152 55% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft sage */
+    --secondary: 140 25% 94%;
+    --secondary-foreground: 152 55% 25%;
+
+    /* Muted - Light warm gray */
+    --muted: 120 15% 96%;
+    --muted-foreground: 160 15% 45%;
+
+    /* Accent - Solar Gold */
+    --accent: 45 90% 55%;
+    --accent-foreground: 160 30% 12%;
+
+    /* Sky blue for trust/tech feel */
+    --sky: 200 80% 55%;
+    --sky-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 20% 90%;
+    --input: 140 20% 90%;
+    --ring: 152 55% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(152, 55%, 25%) 0%, hsl(160, 45%, 35%) 50%, hsl(168, 40%, 40%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45, 90%, 55%) 0%, hsl(40, 85%, 60%) 100%);
+    --gradient-light: linear-gradient(180deg, hsl(120, 20%, 99%) 0%, hsl(140, 25%, 96%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(140, 20%, 98%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsl(160 30% 12% / 0.08);
+    --shadow-medium: 0 8px 30px -8px hsl(160 30% 12% / 0.12);
+    --shadow-glow: 0 0 40px -10px hsl(45 90% 55% / 0.4);
+    --shadow-primary: 0 8px 25px -5px hsl(152 55% 25% / 0.35);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 25% 8%;
+    --foreground: 120 15% 95%;
+
+    --card: 160 20% 12%;
+    --card-foreground: 120 15% 95%;
+
+    --popover: 160 20% 12%;
+    --popover-foreground: 120 15% 95%;
+
+    --primary: 152 50% 45%;
+    --primary-foreground: 160 30% 8%;
+
+    --secondary: 160 20% 18%;
+    --secondary-foreground: 120 15% 90%;
+
+    --muted: 160 20% 15%;
+    --muted-foreground: 140 10% 60%;
+
+    --accent: 45 85% 55%;
+    --accent-foreground: 160 30% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 152 50% 45%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(160, 25%, 8%) 0%, hsl(160, 20%, 15%) 100%);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .container-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .gradient-light {
+    background: var(--gradient-light);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-hero);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-gold);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shine {
+    animation: shine 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+}
